@@ -112,7 +112,13 @@ class _MoneyTrackState extends State<MoneyTrack> {
             alignment: Alignment.topCenter,
             width: MediaQuery.of(context).size.width * 1,
             decoration: new BoxDecoration(
-              image: new DecorationImage(image: AssetImage("assets/images/bk2.png"), fit: BoxFit.fitWidth, alignment: AlignmentGeometry.topCenter),
+              image: new DecorationImage(
+                image: AssetImage(
+                  "assets/images/bk2.png",
+                ),
+                fit: BoxFit.fitWidth,
+                alignment: AlignmentGeometry.topCenter,
+              ),
             ),
             child: Column(
               children: [
