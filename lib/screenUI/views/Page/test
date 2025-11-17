@@ -1,0 +1,365 @@
+import 'package:flutter/material.dart';
+
+import 'package:flutter_money_tracking_app/Models/supabase_class.dart';
+
+// import 'package:flutter_money_tracking_app/main.dart';
+
+import 'package:flutter_money_tracking_app/services/supabase_services.dart';
+
+import 'package:intl/intl.dart';
+
+class MoneyTrack extends StatefulWidget {
+  const MoneyTrack({super.key});
+
+  @override
+  State<MoneyTrack> createState() => _MoneyTrackState();
+}
+
+class _MoneyTrackState extends State<MoneyTrack> {
+  final Supabase_Services supabase_services = Supabase_Services();
+
+  double in_money = 0.0;
+
+  double out_money = 0.0;
+
+  void inMoney(double value) {
+    setState(() {
+      in_money = in_money + value;
+    });
+  }
+
+  void OutMoney(double value) {
+    setState(() {
+      out_money = out_money + value;
+    });
+  }
+
+  //สร้างตัวแปรเพื่อเก็บค่าข้อมูลที่ดึงมาจากตาราง todo_tb
+
+  late Future<List<MoneyTrackingC>> MoneyTrackMap;
+
+  void getDataSupabase() {
+    setState(() {
+      MoneyTrackMap = supabase_services.getMoneyTracking(context);
+    });
+  }
+
+  List l_mouth = [
+    'มกราคม',
+    'กุมภาพันธ์',
+    'มีนาคม',
+    'เมษายน',
+    'พฤษภาคม',
+    'มิถุนายน',
+    'กรกฎาคม',
+    'สิงหาคม',
+    'กันยายน',
+    'ตุลาคม',
+    'พฤศจิกายน',
+    'ธันวาคม',
+  ];
+
+  @override
+  void initState() {
+    // TODO: implement initState
+
+    getDataSupabase();
+
+    super.initState();
+  }
+
+  List<IconData> vIcon = [
+    Icons.arrow_downward,
+    Icons.arrow_downward,
+    Icons.arrow_upward,
+  ];
+
+  final List<Color> vColor = [
+    const Color.fromARGB(255, 0, 198, 79),
+    const Color.fromARGB(255, 0, 198, 79),
+    const Color.fromARGB(255, 255, 4, 4),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final formatter = NumberFormat('###,###,###,##0.00', 'en_US');
+
+    return Scaffold(
+      body: Column(
+        children: [
+          Container(
+            alignment: Alignment.topCenter,
+            width: MediaQuery.of(context).size.width * 1,
+            decoration: new BoxDecoration(
+              image: new DecorationImage(
+                  image: AssetImage("assets/images/rectangle9.png"),
+                  fit: BoxFit.fitWidth,
+                  alignment: AlignmentGeometry.topCenter),
+            ),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: MediaQuery.of(context).size.height * 0.03,
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(
+                    left: 25,
+                    right: 25,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Firstname lastname',
+                        style: TextStyle(fontSize: 25, color: Colors.white),
+                      ),
+                      ClipRRect(
+                        child: Image.asset(
+                          'assets/images/Avatar.png',
+                          width: 70,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: MediaQuery.of(context).size.height * 0.015),
+                Padding(
+                  padding: const EdgeInsets.only(
+                    left: 25,
+                    right: 25,
+                  ),
+                  child: Container(
+                    // color: Colors.amber,
+
+                    width: MediaQuery.of(context).size.width * 1,
+
+                    height: MediaQuery.of(context).size.height * 0.25,
+
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      gradient: LinearGradient(
+                        colors: [
+                          Color.fromARGB(255, 42, 124, 118),
+                          Color.fromARGB(255, 42, 124, 118),
+                        ],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                      ),
+                    ),
+
+                    child: Padding(
+                      padding: const EdgeInsets.all(15.0),
+                      child: Column(
+                        children: [
+                          Text(
+                            'ยอดเงินคงเหลือ',
+                            style: TextStyle(
+                              fontSize: 20,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            'Wait for data',
+                            style: TextStyle(
+                              fontSize: 20,
+                              color: Colors.white,
+                            ),
+                          ),
+                          SizedBox(
+                            height: MediaQuery.of(context).size.height * 0.05,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  ClipRRect(
+                                    borderRadius:
+                                        BorderRadiusGeometry.circular(100),
+                                    child: Container(
+                                      width: 30,
+                                      height: 30,
+                                      color: Color.fromARGB(153, 208, 229, 228),
+                                      child: Icon(
+                                        Icons.arrow_downward_sharp,
+                                        color:
+                                            Color.fromARGB(255, 42, 124, 118),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                  Text(
+                                    'ยอกเงินเข้ารวม',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      color: Color.fromARGB(153, 208, 229, 228),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  Text(
+                                    'ยอดเงินออกรวม',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      color: Color.fromARGB(153, 208, 229, 228),
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                  ClipRRect(
+                                    borderRadius:
+                                        BorderRadiusGeometry.circular(100),
+                                    child: Container(
+                                      width: 30,
+                                      height: 30,
+                                      color: Color.fromARGB(153, 208, 229, 228),
+                                      child: Icon(
+                                        Icons.arrow_upward_sharp,
+                                        color:
+                                            Color.fromARGB(255, 42, 124, 118),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    'Wait for data',
+                                    style: TextStyle(
+                                      fontSize: 25,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  Text(
+                                    'Wait for data',
+                                    style: TextStyle(
+                                      fontSize: 25,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(
+            height: MediaQuery.of(context).size.height * 0.04,
+          ),
+          Text(
+            'เงินเข้า/เงินออก',
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 25,
+            ),
+          ),
+          SizedBox(
+            height: MediaQuery.of(context).size.height * 0.02,
+          ),
+          Divider(),
+          Expanded(
+            child: FutureBuilder<List<MoneyTrackingC>>(
+              future: MoneyTrackMap,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return Center(
+                    child: CircularProgressIndicator(),
+                  );
+                }
+
+                if (snapshot.hasError) {
+                  return Center(
+                    child: Text('พบปัญหาการโหลดข้อมูล กรุณาลองใหม่อีกครั้ง'),
+                  );
+                }
+
+                if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                  return Center(
+                    child: Text('ไม่พบปัญหาในฐานข้อมูล'),
+                  );
+                }
+
+                final MoneyShowData = snapshot.data!;
+
+                return ListView.separated(
+                    itemCount: MoneyShowData.length,
+                    separatorBuilder: (context, index) => Divider(),
+                    itemBuilder: (context, index) {
+                      final item = MoneyShowData[index];
+
+                      int MoneyType = MoneyShowData[index].type_io!;
+
+                      double mt_money_io = MoneyShowData[index].money_io!;
+
+                      if (MoneyType == 1) {
+                        inMoney(mt_money_io);
+                      }
+
+                      if (MoneyType == 2) {
+                        OutMoney(mt_money_io);
+                      }
+
+                      return ListTile(
+                        onTap: () {},
+                        leading: ClipRRect(
+                          borderRadius: BorderRadiusGeometry.circular(100),
+                          child: Container(
+                            width: 50,
+                            height: 50,
+                            color:
+                                vColor[MoneyShowData[index].type_io!.bitLength],
+                            child: Icon(
+                              vIcon[MoneyShowData[index].type_io!.bitLength],
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        title: Text(
+                          MoneyShowData[index].title_io!,
+                          style: TextStyle(fontSize: 20),
+                        ),
+                        subtitle: Text(
+                          '${MoneyShowData[index].created_at?.day.toString() ?? 'N/A'}'
+                          ' ${l_mouth[MoneyShowData[index].created_at!.month - 1]}'
+                          ' ${MoneyShowData[index].created_at != null ? ((MoneyShowData[index].created_at!.year + 543).toString()) : 'N/A'}',
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                        trailing: Text(
+                          formatter.format(
+                            MoneyShowData[index].money_io!.toDouble(),
+                          ),
+                          style: TextStyle(
+                            fontSize: 20,
+                          ),
+                        ),
+                      );
+                    });
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
